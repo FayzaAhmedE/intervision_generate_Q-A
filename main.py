@@ -3,6 +3,7 @@
 # =========================================
 import asyncio
 import os
+import json
 import uuid
 import cloudinary
 import cloudinary.uploader
@@ -18,10 +19,17 @@ from dotenv import load_dotenv
 # =========================================
 # 2. INITIALIZATIONS
 # =========================================
-# Firebase Initialization
 if not firebase_admin._apps:
-    cred = credentials.Certificate("serviceAccountKey.json")
+    fb_json = os.getenv("FIREBASE_JSON")
+    
+    if fb_json:
+        cred_dict = json.loads(fb_json)
+        cred = credentials.Certificate(cred_dict)
+    else:
+        cred = credentials.Certificate("serviceAccountKey.json")
+        
     firebase_admin.initialize_app(cred)
+
 db = firestore.client()
 
 # Load environment variables
