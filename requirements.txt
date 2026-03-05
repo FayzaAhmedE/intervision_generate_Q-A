@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+cloudinary
+firebase-admin
+python-dotenv
+gradio_client
+edge-tts
+pydantic
+google-cloud-firestore
